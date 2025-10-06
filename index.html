@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TWIN CONCEPT COLLECTION</title>
+
+  <!-- Font Awesome for WhatsApp & TikTok icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    /* --- CSS Styling --- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #fffafc;
+      color: #333;
+    }
+
+    header {
+      background-color: #f8d7da;
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: bold;
+      color: #b30059;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #b30059;
+      font-weight: bold;
+    }
+
+    .cart-icon {
+      font-size: 16px;
+      color: #b30059;
+      font-weight: bold;
+    }
+
+    .hero {
+      background: url('https://cdn.pixabay.com/photo/2024/04/18/14/31/ai-generated-8704440_640.jpg') no-repeat center center/cover;
+      color: white;
+      text-align: center;
+      padding: 100px 20px;
+    }
+
+    .hero h1 {
+      font-size: 48px;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      font-size: 18px;
+      margin-bottom: 20px;
+    }
+
+    .hero button {
+      background-color: #b30059;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      font-size: 16px;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+
+    .hero button:hover {
+      background-color: #800040;
+    }
+
+    .categories {
+      padding: 50px 20px;
+      text-align: center;
+    }
+
+    .categories h2 {
+      font-size: 32px;
+      margin-bottom: 30px;
+      color: #b30069;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .product-card {
+      background-color: #fff0f5;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+      padding-bottom: 20px;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .product-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .product-card h3 {
+      padding: 10px 10px 5px;
+      font-size: 20px;
+      color: #b30059;
+    }
+
+    .product-card .price {
+      font-size: 18px;
+      color: #444;
+      margin-bottom: 10px;
+    }
+
+    .product-card button {
+      background-color: #b30059;
+      color: white;
+      border: none;
+      padding: 10px 16px;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+
+    .product-card button:hover {
+      background-color: #800040;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background-color: #f8d7da;
+      color: #b30059;
+      margin-top: 30px;
+    }
+
+    /* WhatsApp Floating Button */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background-color: #25D366;
+      color: white;
+      border-radius: 50%;
+      padding: 15px;
+      font-size: 24px;
+      z-index: 1000;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+      text-align: center;
+    }
+
+    .whatsapp-float:hover {
+      background-color: #128C7E;
+    }
+
+    /* TikTok link */
+    .tiktok-link {
+      margin-top: 10px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      font-size: 20px;
+    }
+
+    .tiktok-link a {
+      color: #b30059;
+      text-decoration: none;
+    }
+
+    .tiktok-link a:hover {
+      color: #800040;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="logo">TWIN CONCEPT COLLECTION</div>
+    <nav>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#shop">Shop</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="cart-icon">
+      🛒 Cart: <span id="cart-count">0</span> items - $<span id="cart-total">0.00</span>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <h1>Style That Speaks</h1>
+    <p>Discover the latest trends in clothes, shoes, bags, and sandals</p>
+    <button onclick="shopNow()">Shop Now</button>
+  </section>
+
+  <!-- Products -->
+  <section id="shop" class="categories">
+    <h2>Our Collections</h2>
+    <div class="product-grid">
+
+      <!-- Clothes -->
+      <div class="product-card">
+        <img src="https://cdn.pixabay.com/photo/2016/11/29/10/19/shirt-1868979_640.jpg" alt="Clothes">
+        <h3>Men Shirt</h3>
+        <p class="price">$40.00</p>
+        <button onclick="addToCart('Men Clothes', 35)">Add to Cart</button>
+        <img src="https://cdn.pixabay.com/photo/2019/08/22/14/25/clothing-4423661_640.jpg" alt="Clothes">
+        <h3>Ladies Gown</h3>
+        <p class="price">$100.00</p>
+        <button onclick="addToCart('Ladies Clothes', 40)">Add to Cart</button>
+      </div>
+
+      <!-- Shoes -->
+      <div class="product-card">
+        <img src="https://cdn.pixabay.com/photo/2020/10/11/05/36/nike-5644799_640.jpg" alt="Shoes">
+        <h3>Children canvas</h3>
+        <p class="price">$80.00</p>
+        <button onclick="addToCart('Men/ Adult Canvas', 60)">Add to Cart</button>
+        <img src="https://cdn.pixabay.com/photo/2015/01/03/03/51/sandals-587185_640.jpg" alt="Sandals">
+        <h3>Ladies heel</h3>
+        <p class="price">$60.00</p>
+        <button onclick="addToCart('Heel', 60)">Add to Cart</button>
+      </div>
+
+      <!-- Bags -->
+      <div class="product-card">
+        <img src="https://cdn.pixabay.com/photo/2015/11/20/03/53/package-1052370_640.jpg" alt="Bags">
+        <h3>Corporate Bags</h3>
+        <p class="price">$35.00</p>
+        <button onclick="addToCart('Luxury Bags', 35)">Add to Cart</button>
+        <img src="https://cdn.pixabay.com/photo/2019/07/09/11/50/travel-bag-4326730_640.jpg" alt="Bags">
+        <h3>Travelling boxs</h3>
+        <p class="price">$150.00</p>
+        <button onclick="addToCart('Fancy box', 35)">Add to Cart</button>
+      </div>
+
+      <!-- Sandals -->
+      <div class="product-card">
+        <img src="https://cdn.pixabay.com/photo/2015/01/03/03/51/sandals-587185_640.jpg" alt="Sandals">
+        <h3>Lady corporate shoes</h3>
+        <p class="price">$15.00</p>
+        <button onclick="addToCart('Elegant Sandals', 25)">Add to Cart</button>
+        <img src="https://cdn.pixabay.com/photo/2019/07/29/15/36/slipper-4370860_640.jpg" alt="Sandals">
+        <h3>Fancy slipper</h3>
+        <p class="price">$25.00</p>
+        <button onclick="addToCart('Elegant Slipper', 25)">Add to Cart</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="container">
+    <h2>Contact Us</h2>
+    <form>
+      <label for="name">Name:</label><br>
+      <input type="text" id="name" name="name" required><br><br>
+      <label for="email">Email:</label><br>
+      <input type="email" id="email" name="email" required><br><br>
+      <label for="message">Message:</label><br>
+      <textarea id="message" name="message" rows="4" required></textarea><br><br>
+      <label for="call">Or Call 08055206153:</label><br>
+      <button type="submit">Send</button>
+    </form>
+  </section>
+
+  <!-- WhatsApp Floating Button -->
+  <a href="https://wa.me/2348055206153" class="whatsapp-float" target="_blank" title="Chat on WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Twin Collection. All rights reserved.</p>
+    <div class="tiktok-link">
+      <a href="https://www.tiktok.com/"@ target="_blank" title="Follow us on TikTok">
+        <i class="fab fa-tiktok"></i> TikTok
+      </a>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    function shopNow() {
+      window.scrollTo({
+        top: document.getElementById('shop').offsetTop,
+        behavior: 'smooth'
+      });
+    }
+
+    let cart = {
+      items: 0,
+      total: 0
+    };
+
+    function addToCart(productName, price) {
+      cart.items += 1;
+      cart.total += price;
+
+      document.getElementById("cart-count").textContent = cart.items;
+      document.getElementById("cart-total").textContent = cart.total.toFixed(2);
+
+      alert(`${productName} added to cart!`);
+    }
+  </script>
+</body>
+</html>
